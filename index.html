@@ -3,128 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperGrid Studio — 自定义打印纸与笔记模板 PDF 生成器</title>
-  <meta name="description" content="免费在线生成高清矢量点阵纸、方格纸、横线纸、康奈尔笔记与周计划表 PDF，支持 A4/A5/B5/Letter、自定义间距与护眼底色，完美适配打印及 iPad GoodNotes / Notability。" />
-  
-  <!-- Tailwind CSS CDN -->
+  <title>PaperGrid Studio — 免费自定义打印纸与笔记模板 PDF 生成器</title>
+  <meta name="description" content="免费在线自定义点阵纸、方格纸、横线纸、康奈尔笔记与周计划表，支持 A4/A5/B5/Letter 真矢量无水印 PDF 导出与 iPad 护眼底色。" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- jsPDF CDN (Vector PDF Generation) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <!-- Google Fonts: Inter & Noto Sans SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          boxShadow: {
-            'paper': '0 20px 45px -15px rgba(15, 23, 42, 0.16), 0 8px 16px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04)',
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    /* Custom subtle scrollbars for studio feel */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #d6d3d1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #a8a29e;
-    }
-
-    /* Custom range slider styling */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 5px;
-      border-radius: 9999px;
-      background: #e7e5e4;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      background: #1c1917;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-      margin-top: -5.5px;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
-
-    /* Subtle dot pattern for preview stage background */
-    .stage-bg {
-      background-color: #f5f5f4;
+    .canvas-bg {
+      background-color: #e7e5e4;
       background-image: radial-gradient(#d6d3d1 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-size: 16px 16px;
     }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
   </style>
 </head>
-<body class="bg-stone-100 text-stone-800 font-sans antialiased selection:bg-stone-900 selection:text-white min-h-screen flex flex-col">
+<body class="bg-stone-100 text-stone-800 min-h-screen flex flex-col">
 
-  <!-- Top Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <!-- Minimalist Grid SVG Icon -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="3" />
-            <circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
-            <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
-            <circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none" />
-            <circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none" />
-            <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
-          </svg>
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-stone-900 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          PG
         </div>
-        <div class="truncate">
-          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-stone-900 leading-tight truncate">
-            PaperGrid Studio
-          </h1>
-          <p data-i18n="subtitle" class="text-xs text-stone-500 truncate hidden sm:block">
-            自定义打印纸与笔记模板矢量 PDF 生成器
-          </p>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-stone-900 leading-tight">PaperGrid Studio</h1>
+          <p data-i18n="subtitle" class="text-[11px] text-stone-500 hidden sm:block">免费无水印 · 矢量打印纸与手账模板生成器</p>
         </div>
       </div>
 
-      <!-- Right Actions: Language Toggle & Support Button -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Bilingual Switcher -->
-        <div class="inline-flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200">
-          <button id="lang-zh" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg transition-all">
-            中文
-          </button>
-          <button id="lang-en" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg transition-all">
-            EN
-          </button>
-        </div>
-
-        <!-- Support / Monetization Placeholder Button -->
-        <button id="open-support-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 transition-colors">
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 transition">
+          EN / 中文
+        </button>
+        <button id="open-support-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-amber-900 bg-amber-100 hover:bg-amber-200 transition">
           <span>☕</span>
           <span data-i18n="supportBtn">支持作者</span>
         </button>
@@ -132,245 +50,142 @@
     </div>
   </header>
 
-  <!-- Main Workspace: Left Controls + Right Live Preview -->
+  <!-- Main Workspace -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row">
-    
-    <!-- Left Control Panel -->
-    <aside class="w-full lg:w-[370px] xl:w-[390px] bg-white border-b lg:border-b-0 lg:border-r border-stone-200 lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16 flex flex-col shrink-0 z-20">
-      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+    <!-- Left Controls -->
+    <aside class="w-full lg:w-[360px] xl:w-[390px] bg-white border-b lg:border-b-0 lg:border-r border-stone-200 p-5 flex flex-col gap-5 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto shrink-0">
 
-        <!-- 1. Template Selection -->
-        <section>
-          <label data-i18n="secTemplate" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-3">
-            模板类型
-          </label>
-          <div id="template-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
-            <!-- Populated by JS -->
+      <!-- Template Selection -->
+      <section class="space-y-2.5">
+        <label data-i18n="labelTemplate" class="text-xs font-semibold uppercase tracking-wider text-stone-500">模板类型</label>
+        <div class="grid grid-cols-2 gap-2" id="template-buttons">
+          <button type="button" data-template="dot" class="tpl-btn px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2">
+            <span>⠿</span><span data-i18n="tplDot">点阵纸</span>
+          </button>
+          <button type="button" data-template="grid" class="tpl-btn px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2">
+            <span>▦</span><span data-i18n="tplGrid">方格纸</span>
+          </button>
+          <button type="button" data-template="lined" class="tpl-btn px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2">
+            <span>☰</span><span data-i18n="tplLined">横线纸</span>
+          </button>
+          <button type="button" data-template="cornell" class="tpl-btn px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2">
+            <span>◫</span><span data-i18n="tplCornell">康奈尔笔记</span>
+          </button>
+          <button type="button" data-template="weekly" class="tpl-btn col-span-2 px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2">
+            <span>📅</span><span data-i18n="tplWeekly">周计划表</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Paper Size & Orientation -->
+      <section class="space-y-3 pt-2 border-t border-stone-100">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label data-i18n="labelSize" class="text-xs font-semibold text-stone-600">纸张尺寸</label>
+            <select id="paper-size" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-stone-900">
+              <option value="a4">A4 (210 × 297 mm)</option>
+              <option value="a5">A5 (148 × 210 mm)</option>
+              <option value="b5">B5 (176 × 250 mm)</option>
+              <option value="letter">US Letter (216 × 279 mm)</option>
+            </select>
           </div>
-        </section>
-
-        <hr class="border-stone-100" />
-
-        <!-- 2. Paper Size & Orientation -->
-        <section class="space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="paper-size" data-i18n="labelPaperSize" class="block text-xs font-semibold text-stone-600 mb-1.5">
-                纸张尺寸
-              </label>
-              <select id="paper-size" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-900 focus:bg-white transition">
-                <option value="a4">A4 (210 × 297 mm)</option>
-                <option value="a5">A5 (148 × 210 mm)</option>
-                <option value="b5">B5 (176 × 250 mm)</option>
-                <option value="letter">US Letter (215.9 × 279.4 mm)</option>
-              </select>
-            </div>
-            <div>
-              <label data-i18n="labelOrientation" class="block text-xs font-semibold text-stone-600 mb-1.5">
-                纸张方向
-              </label>
-              <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200">
-                <button type="button" data-orient="portrait" class="orient-btn py-1.5 text-xs font-medium rounded-lg transition-all" data-i18n="portrait">
-                  竖版
-                </button>
-                <button type="button" data-orient="landscape" class="orient-btn py-1.5 text-xs font-medium rounded-lg transition-all" data-i18n="landscape">
-                  横版
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Spacing Slider -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="spacing-slider" data-i18n="labelSpacing" class="text-xs font-semibold text-stone-600">
-                网格 / 行间距
-              </label>
-              <span id="spacing-val" class="text-xs font-mono font-semibold text-stone-900 bg-stone-100 px-2 py-0.5 rounded-md">5.0 mm</span>
-            </div>
-            <input id="spacing-slider" type="range" min="4" max="12" step="0.5" value="5" class="w-full" />
-          </div>
-
-          <!-- Margin Slider -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="margin-slider" data-i18n="labelMargin" class="text-xs font-semibold text-stone-600">
-                页边距
-              </label>
-              <span id="margin-val" class="text-xs font-mono font-semibold text-stone-900 bg-stone-100 px-2 py-0.5 rounded-md">12 mm</span>
-            </div>
-            <input id="margin-slider" type="range" min="5" max="25" step="1" value="12" class="w-full" />
-          </div>
-        </section>
-
-        <hr class="border-stone-100" />
-
-        <!-- 3. Line / Dot Styling -->
-        <section class="space-y-4">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label data-i18n="labelLineColor" class="text-xs font-semibold text-stone-600">
-                线条 / 点阵颜色
-              </label>
-              <span id="line-color-hex" class="text-xs font-mono text-stone-400 uppercase">#94A3B8</span>
-            </div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <!-- Quick Color Presets -->
-              <button type="button" data-line-color="#94a3b8" title="Classic Gray" class="line-preset w-7 h-7 rounded-full border-2 border-white shadow-sm ring-1 ring-stone-300 transition-transform hover:scale-110" style="background-color: #94a3b8;"></button>
-              <button type="button" data-line-color="#334155" title="Soft Black" class="line-preset w-7 h-7 rounded-full border-2 border-white shadow-sm ring-1 ring-stone-300 transition-transform hover:scale-110" style="background-color: #334155;"></button>
-              <button type="button" data-line-color="#a88b73" title="Warm Brown" class="line-preset w-7 h-7 rounded-full border-2 border-white shadow-sm ring-1 ring-stone-300 transition-transform hover:scale-110" style="background-color: #a88b73;"></button>
-              <button type="button" data-line-color="#60a5fa" title="Blueprint Blue" class="line-preset w-7 h-7 rounded-full border-2 border-white shadow-sm ring-1 ring-stone-300 transition-transform hover:scale-110" style="background-color: #60a5fa;"></button>
-              <button type="button" data-line-color="#6ee7b7" title="Sage Green" class="line-preset w-7 h-7 rounded-full border-2 border-white shadow-sm ring-1 ring-stone-300 transition-transform hover:scale-110" style="background-color: #6ee7b7;"></button>
-              
-              <!-- Native Color Picker -->
-              <label class="relative w-7 h-7 rounded-full overflow-hidden border border-stone-300 cursor-pointer flex items-center justify-center bg-gradient-to-tr from-rose-400 via-amber-300 to-sky-400 hover:scale-110 transition-transform" title="Custom Color">
-                <input id="custom-line-color" type="color" value="#94a3b8" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
-              </label>
+          <div class="space-y-1.5">
+            <label data-i18n="labelOrientation" class="text-xs font-semibold text-stone-600">纸张方向</label>
+            <div class="grid grid-cols-2 bg-stone-100 p-1 rounded-xl">
+              <button type="button" id="orient-portrait" class="py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-stone-900" data-i18n="portrait">竖版</button>
+              <button type="button" id="orient-landscape" class="py-1.5 rounded-lg text-xs font-medium transition text-stone-500" data-i18n="landscape">横版</button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Opacity & Weight -->
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="opacity-slider" data-i18n="labelOpacity" class="text-xs font-semibold text-stone-600">
-                  透明度
-                </label>
-                <span id="opacity-val" class="text-xs font-mono text-stone-700">75%</span>
-              </div>
-              <input id="opacity-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.75" class="w-full" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="weight-slider" data-i18n="labelWeight" class="text-xs font-semibold text-stone-600">
-                  粗细 / 点径
-                </label>
-                <span id="weight-val" class="text-xs font-mono text-stone-700">0.30</span>
-              </div>
-              <input id="weight-slider" type="range" min="0.15" max="0.8" step="0.05" value="0.3" class="w-full" />
-            </div>
+      <!-- Spacing & Margin -->
+      <section class="space-y-4 pt-2 border-t border-stone-100">
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label data-i18n="labelSpacing" class="text-xs font-semibold text-stone-600">网格 / 行间距</label>
+            <span id="spacing-val" class="text-xs font-mono bg-stone-100 px-2 py-0.5 rounded-md text-stone-700">5.0 mm</span>
           </div>
-        </section>
+          <input id="spacing-range" type="range" min="3" max="15" step="0.5" value="5" class="w-full accent-stone-900 cursor-pointer" />
+        </div>
 
-        <hr class="border-stone-100" />
-
-        <!-- 4. Paper Background -->
-        <section class="space-y-3">
-          <label data-i18n="labelBgColor" class="block text-xs font-semibold text-stone-600">
-            纸张底色（适配打印或 iPad 护眼）
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-bg-color="#ffffff" class="bg-preset flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all">
-              <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background-color: #ffffff;"></span>
-              <span data-i18n="bgWhite" class="truncate">纯白省墨</span>
-            </button>
-            <button type="button" data-bg-color="#fdfbf7" class="bg-preset flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all">
-              <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background-color: #fdfbf7;"></span>
-              <span data-i18n="bgCream" class="truncate">护眼米白</span>
-            </button>
-            <button type="button" data-bg-color="#f7f3e8" class="bg-preset flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all">
-              <span class="w-4 h-4 rounded-full border border-stone-300 shrink-0" style="background-color: #f7f3e8;"></span>
-              <span data-i18n="bgWarm" class="truncate">复古暖黄</span>
-            </button>
-            <button type="button" data-bg-color="#1e293b" class="bg-preset flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all">
-              <span class="w-4 h-4 rounded-full border border-stone-500 shrink-0" style="background-color: #1e293b;"></span>
-              <span data-i18n="bgDark" class="truncate">深色模式</span>
-            </button>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label data-i18n="labelMargin" class="text-xs font-semibold text-stone-600">页边距</label>
+            <span id="margin-val" class="text-xs font-mono bg-stone-100 px-2 py-0.5 rounded-md text-stone-700">12 mm</span>
           </div>
+          <input id="margin-range" type="range" min="5" max="30" step="1" value="12" class="w-full accent-stone-900 cursor-pointer" />
+        </div>
 
-          <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
-            <input id="include-bg-pdf" type="checkbox" checked class="w-4 h-4 rounded border-stone-300 text-stone-900 focus:ring-stone-900 accent-stone-900" />
-            <span data-i18n="includeBgPdf" class="text-xs text-stone-600">导出 PDF 时包含纸张底色</span>
-          </label>
-        </section>
-
-        <hr class="border-stone-100" />
-
-        <!-- 5. Page Count -->
-        <section>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="page-count-slider" data-i18n="labelPageCount" class="text-xs font-semibold text-stone-600">
-              导出页数（多页笔记本）
-            </label>
-            <span id="page-count-val" class="text-xs font-mono font-semibold text-stone-900 bg-stone-100 px-2 py-0.5 rounded-md">1</span>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label data-i18n="labelOpacity" class="text-xs font-semibold text-stone-600">线条浓度</label>
+            <span id="opacity-val" class="text-xs font-mono bg-stone-100 px-2 py-0.5 rounded-md text-stone-700">45%</span>
           </div>
-          <input id="page-count-slider" type="range" min="1" max="20" step="1" value="1" class="w-full" />
-        </section>
+          <input id="opacity-range" type="range" min="10" max="100" step="5" value="45" class="w-full accent-stone-900 cursor-pointer" />
+        </div>
+      </section>
 
-      </div>
+      <!-- Colors -->
+      <section class="space-y-3 pt-2 border-t border-stone-100">
+        <div class="space-y-1.5">
+          <label data-i18n="labelBg" class="text-xs font-semibold text-stone-600">纸张底色（适配打印 / iPad）</label>
+          <div class="grid grid-cols-4 gap-2" id="bg-presets">
+            <button type="button" data-bg="#ffffff" class="bg-btn py-2 rounded-xl border border-stone-300 bg-white text-[11px] font-medium text-stone-700" data-i18n="bgWhite">纯白</button>
+            <button type="button" data-bg="#fbf8f1" class="bg-btn py-2 rounded-xl border border-stone-300 bg-[#fbf8f1] text-[11px] font-medium text-stone-700" data-i18n="bgCream">米白</button>
+            <button type="button" data-bg="#f4f6f4" class="bg-btn py-2 rounded-xl border border-stone-300 bg-[#f4f6f4] text-[11px] font-medium text-stone-700" data-i18n="bgSage">护眼绿</button>
+            <button type="button" data-bg="#1c1917" class="bg-btn py-2 rounded-xl border border-stone-700 bg-[#1c1917] text-[11px] font-medium text-stone-200" data-i18n="bgDark">深色</button>
+          </div>
+        </div>
 
-      <!-- Sticky Bottom Export Buttons -->
-      <div class="p-4 bg-white border-t border-stone-200 space-y-2.5">
-        <button id="download-pdf-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-          </svg>
-          <span data-i18n="downloadPdf">下载高清矢量 PDF</span>
-        </button>
-        <button id="download-png-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200/80 active:scale-[0.99] text-stone-700 text-xs font-semibold transition-all flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span data-i18n="downloadPng">导出高清预览图 (PNG)</span>
-        </button>
-      </div>
+        <div class="flex items-center justify-between pt-1">
+          <label data-i18n="labelLineColor" class="text-xs font-semibold text-stone-600">线条 / 圆点颜色</label>
+          <div class="flex items-center gap-2">
+            <input id="line-color" type="color" value="#78716c" class="w-8 h-8 rounded-lg cursor-pointer border border-stone-200 p-0.5 bg-white" />
+            <span id="line-color-hex" class="text-xs font-mono text-stone-500">#78716C</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pages & Export -->
+      <section class="space-y-3 pt-3 border-t border-stone-100 mt-auto">
+        <div class="flex items-center justify-between">
+          <label data-i18n="labelPages" class="text-xs font-semibold text-stone-600">导出 PDF 页数</label>
+          <div class="flex items-center gap-2">
+            <input id="page-count" type="number" min="1" max="20" value="1" class="w-16 px-2.5 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-mono text-center focus:outline-none focus:ring-2 focus:ring-stone-900" />
+            <span data-i18n="unitPage" class="text-xs text-stone-500">页</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 pt-1">
+          <button id="export-pdf-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+            <span>⬇</span>
+            <span data-i18n="btnExportPdf">导出高清矢量 PDF</span>
+          </button>
+          <button id="export-png-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition flex items-center justify-center gap-2">
+            <span>🖼</span>
+            <span data-i18n="btnExportPng">导出高清预览图 (PNG)</span>
+          </button>
+        </div>
+      </section>
     </aside>
 
-    <!-- Right Live Preview Stage -->
-    <section class="flex-1 flex flex-col min-w-0">
-      <div id="preview-stage" class="stage-bg flex-1 flex flex-col items-center justify-center p-6 sm:p-10 min-h-[520px] lg:min-h-[calc(100vh-4rem)] relative">
-        
-        <!-- Preview Info Pill -->
-        <div class="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur border border-stone-200/80 shadow-sm text-xs text-stone-600">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="preview-meta" class="font-medium">A4 · 210 × 297 mm · 1:1 Vector</span>
-        </div>
-
-        <!-- Canvas Wrapper -->
-        <div id="canvas-wrapper" class="w-full flex items-center justify-center flex-1 max-h-[75vh]">
-          <canvas id="preview-canvas" class="rounded-[3px] shadow-paper transition-shadow duration-300"></canvas>
-        </div>
-
+    <!-- Right Live Preview -->
+    <section class="flex-1 canvas-bg p-4 sm:p-8 flex flex-col items-center justify-center min-h-[520px] lg:h-[calc(100vh-3.5rem)] overflow-auto">
+      <div class="mb-4 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-stone-200/80 shadow-sm text-xs font-medium text-stone-600 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="preview-meta">A4 · 210 × 297 mm · 1 页</span>
       </div>
 
-      <!-- Subtle SEO-Friendly Guide & Footer -->
-      <footer class="bg-white border-t border-stone-200 px-6 py-8">
-        <div class="max-w-4xl mx-auto space-y-6">
-          <details class="group rounded-2xl border border-stone-200 bg-stone-50/60 p-4 open:bg-white transition-colors">
-            <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-stone-800">
-              <span data-i18n="guideTitle">使用指南：打印设置与 iPad 无纸化导入技巧</span>
-              <svg class="w-4 h-4 text-stone-500 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="mt-4 grid sm:grid-cols-3 gap-4 text-xs leading-relaxed text-stone-600">
-              <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                <h3 data-i18n="tip1Title" class="font-semibold text-stone-800 mb-1">1. 1:1 精准打印</h3>
-                <p data-i18n="tip1Desc">本工具导出的 PDF 为纯矢量毫米级绘图。打印时请在系统打印对话框中选择“实际大小 (100%)”而非“适应纸张”，即可保证 5mm 方格精准无误差。</p>
-              </div>
-              <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                <h3 data-i18n="tip2Title" class="font-semibold text-stone-800 mb-1">2. GoodNotes / Notability</h3>
-                <p data-i18n="tip2Desc">推荐使用“护眼米白”或“深色模式”底色，勾选包含底色并选择 10–20 页导出，直接隔空投送至 iPad 即可作为专属电子笔记本使用。</p>
-              </div>
-              <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
-                <h3 data-i18n="tip3Title" class="font-semibold text-stone-800 mb-1">3. 本地生成，隐私安全</h3>
-                <p data-i18n="tip3Desc">所有模板渲染与 PDF 导出均在您的浏览器本地完成，无需注册登录，无任何水印，也无需上传任何数据到服务器。</p>
-              </div>
-            </div>
-          </details>
-
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400">
-            <p>© <span id="year"></span> PaperGrid Studio. <span data-i18n="footerNote">100% 免费纯前端矢量打印纸生成工具。</span></p>
-            <p data-i18n="footerStack">本地渲染 · 无水印 · 支持打印与电子手账</p>
-          </div>
-        </div>
-      </footer>
+      <div class="relative shadow-2xl rounded-sm overflow-hidden transition-all duration-200 bg-white max-w-full">
+        <canvas id="preview-canvas" class="block max-w-full max-h-[76vh] w-auto h-auto"></canvas>
+      </div>
     </section>
   </main>
 
-  <!-- Support / Monetization Modal -->
-  <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+  <!-- Support Modal -->
+  <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 relative">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-semibold text-stone-900">☕ 请作者喝杯咖啡</h2>
         <button id="close-support-btn" type="button" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition">
@@ -379,781 +194,466 @@
           </svg>
         </button>
       </div>
+
       <p data-i18n="modalDesc" class="text-sm text-stone-600 leading-relaxed">
         如果你喜欢这个免费无水印的小工具，欢迎请作者喝杯咖啡！
       </p>
+
       <div class="mt-4 flex flex-col items-center justify-center rounded-xl bg-stone-50 p-4 border border-stone-200">
-      <!-- 以后把你的微信/支付宝收款码命名为 pay-qr.png 传到 GitHub 根目录即可 -->
-      <img src="./pay-qr.png" alt="赞赏码" class="w-44 h-44 rounded-lg object-contain bg-white p-1 shadow-sm" />
-      <span class="mt-2 text-xs text-stone-400">微信 / 支付宝扫码支持</span>
+        <!-- 请把你的微信/支付宝收款码图片命名为 pay-qr.png 传到 GitHub 仓库根目录 -->
+        <img src="./pay-qr.png" alt="赞赏码" class="w-44 h-44 rounded-lg object-contain bg-white p-1 shadow-sm" />
+        <span class="mt-2 text-xs text-stone-400">微信 / 支付宝扫码支持</span>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg">导出成功</span>
-  </div>
-
   <script>
-    (function () {
-      'use strict';
+    const PAPER_SIZES = {
+      a4: { w: 210, h: 297, label: 'A4' },
+      a5: { w: 148, h: 210, label: 'A5' },
+      b5: { w: 176, h: 250, label: 'B5' },
+      letter: { w: 215.9, h: 279.4, label: 'US Letter' }
+    };
 
-      // ==========================================
-      // 1. Translations (Bilingual ZH / EN)
-      // ==========================================
-      const I18N = {
-        zh: {
-          subtitle: '自定义打印纸与笔记模板矢量 PDF 生成器',
-          supportBtn: '支持作者',
-          secTemplate: '模板类型',
-          labelPaperSize: '纸张尺寸',
-          labelOrientation: '纸张方向',
-          portrait: '竖版',
-          landscape: '横版',
-          labelSpacing: '网格 / 行间距',
-          labelMargin: '页边距',
-          labelLineColor: '线条 / 点阵颜色',
-          labelOpacity: '透明度',
-          labelWeight: '粗细 / 点径',
-          labelBgColor: '纸张底色（适配打印或 iPad 护眼）',
-          bgWhite: '纯白省墨',
-          bgCream: '护眼米白',
-          bgWarm: '复古暖黄',
-          bgDark: '深色模式',
-          includeBgPdf: '导出 PDF 时包含纸张底色',
-          labelPageCount: '导出页数（多页笔记本）',
-          downloadPdf: '下载高清矢量 PDF',
-          downloadPng: '导出高清预览图 (PNG)',
-          guideTitle: '使用指南：打印设置与 iPad 无纸化导入技巧',
-          tip1Title: '1. 1:1 精准打印',
-          tip1Desc: '本工具导出的 PDF 为纯矢量毫米级绘图。打印时请在系统打印对话框中选择“实际大小 (100%)”而非“适应纸张”，即可保证 5mm 方格精准无误差。',
-          tip2Title: '2. GoodNotes / Notability',
-          tip2Desc: '推荐使用“护眼米白”或“深色模式”底色，勾选包含底色并选择 10–20 页导出，直接隔空投送至 iPad 即可作为专属电子笔记本使用。',
-          tip3Title: '3. 本地生成，隐私安全',
-          tip3Desc: '所有模板渲染与 PDF 导出均在您的浏览器本地完成，无需注册登录，无任何水印，也无需上传任何数据到服务器。',
-          footerNote: '100% 免费纯前端矢量打印纸生成工具。',
-          footerStack: '本地渲染 · 无水印 · 支持打印与电子手账',
-          modalTitle: '☕ 支持作者 / 变现位示例',
-          modalDesc: '如果你喜欢这个免费无水印的小工具，欢迎请作者喝杯咖啡！',
-          modalOwnerTipTitle: '💡 站长变现配置提示：',
-          modalOwnerTipDesc: '你可以直接修改源码中的链接，将下方按钮替换为你自己的爱发电、闲鱼模板合集或海外 Gumroad / Ko-fi 链接，实现零成本收款变现。',
-          modalLinkCn: '爱发电 / 国内赞助',
-          modalLinkEn: 'Gumroad / Ko-fi',
-          toastPdfSuccess: '高清矢量 PDF 已生成并开始下载！',
-          toastPngSuccess: '高清预览图 (PNG) 已导出！',
-          toastError: '导出失败，请刷新页面重试。',
-          templates: {
-            dot: '点阵纸',
-            grid: '方格纸',
-            lined: '横线纸',
-            cornell: '康奈尔笔记',
-            weekly: '周计划表'
-          },
-          pagesUnit: '页'
-        },
-        en: {
-          subtitle: 'Custom Printable Paper & Note Template Vector PDF Generator',
-          supportBtn: 'Support',
-          secTemplate: 'Template Style',
-          labelPaperSize: 'Paper Size',
-          labelOrientation: 'Orientation',
-          portrait: 'Portrait',
-          landscape: 'Landscape',
-          labelSpacing: 'Grid / Line Spacing',
-          labelMargin: 'Page Margin',
-          labelLineColor: 'Line / Dot Color',
-          labelOpacity: 'Opacity',
-          labelWeight: 'Weight / Size',
-          labelBgColor: 'Paper Background (Print & iPad)',
-          bgWhite: 'Pure White',
-          bgCream: 'Eye-Care Cream',
-          bgWarm: 'Soft Warm',
-          bgDark: 'Dark Mode',
-          includeBgPdf: 'Include background color in PDF',
-          labelPageCount: 'Page Count (Multi-page PDF)',
-          downloadPdf: 'Download Vector PDF',
-          downloadPng: 'Export Preview Image (PNG)',
-          guideTitle: 'Guide: 1:1 Printing & GoodNotes / Notability Tips',
-          tip1Title: '1. True 1:1 Vector Printing',
-          tip1Desc: 'Every PDF is drawn with exact millimeter vectors. Select "Actual Size (100%)" in your print dialog instead of "Fit to Page" for accurate 5mm grids.',
-          tip2Title: '2. iPad Digital Notebooks',
-          tip2Desc: 'Choose Eye-Care Cream or Dark Mode, keep "Include background" checked, set 10–20 pages, and import directly into GoodNotes or Notability.',
-          tip3Title: '3. 100% Local & Watermark-Free',
-          tip3Desc: 'Everything runs directly in your browser with zero server uploads, no account required, and crisp vector output.',
-          footerNote: '100% free client-side printable stationery generator.',
-          footerStack: 'Local Rendering · Watermark-Free · Print & iPad Ready',
-          modalTitle: '☕ Support the Creator',
-          modalDesc: 'Enjoying this free, watermark-free stationery generator? Consider buying me a coffee!',
-          modalOwnerTipTitle: '💡 Site Owner Monetization Tip:',
-          modalOwnerTipDesc: 'Replace the links below in index.html with your own Afdian, Xianyu, Gumroad, or Ko-fi URL to start collecting tips or selling premium template bundles.',
-          modalLinkCn: 'Afdian (CN)',
-          modalLinkEn: 'Gumroad / Ko-fi',
-          toastPdfSuccess: 'Vector PDF generated & downloaded!',
-          toastPngSuccess: 'High-res PNG preview exported!',
-          toastError: 'Export failed. Please try again.',
-          templates: {
-            dot: 'Dot Grid',
-            grid: 'Square Grid',
-            lined: 'Lined Paper',
-            cornell: 'Cornell Notes',
-            weekly: 'Weekly Planner'
-          },
-          pagesUnit: 'pgs'
+    const I18N = {
+      zh: {
+        subtitle: '免费无水印 · 矢量打印纸与手账模板生成器',
+        supportBtn: '支持作者',
+        labelTemplate: '模板类型',
+        tplDot: '点阵纸',
+        tplGrid: '方格纸',
+        tplLined: '横线纸',
+        tplCornell: '康奈尔笔记',
+        tplWeekly: '周计划表',
+        labelSize: '纸张尺寸',
+        labelOrientation: '纸张方向',
+        portrait: '竖版',
+        landscape: '横版',
+        labelSpacing: '网格 / 行间距',
+        labelMargin: '页边距',
+        labelOpacity: '线条浓度',
+        labelBg: '纸张底色（适配打印 / iPad）',
+        bgWhite: '纯白',
+        bgCream: '米白',
+        bgSage: '护眼绿',
+        bgDark: '深色',
+        labelLineColor: '线条 / 圆点颜色',
+        labelPages: '导出 PDF 页数',
+        unitPage: '页',
+        btnExportPdf: '导出高清矢量 PDF',
+        btnExportPng: '导出高清预览图 (PNG)',
+        modalDesc: '如果你喜欢这个免费无水印的小工具，欢迎请作者喝杯咖啡！'
+      },
+      en: {
+        subtitle: 'Free Watermark-Free · Vector Printable Paper Generator',
+        supportBtn: 'Buy Me a Coffee',
+        labelTemplate: 'Template',
+        tplDot: 'Dot Grid',
+        tplGrid: 'Square Grid',
+        tplLined: 'Lined Paper',
+        tplCornell: 'Cornell Notes',
+        tplWeekly: 'Weekly Planner',
+        labelSize: 'Paper Size',
+        labelOrientation: 'Orientation',
+        portrait: 'Portrait',
+        landscape: 'Landscape',
+        labelSpacing: 'Grid / Line Spacing',
+        labelMargin: 'Page Margin',
+        labelOpacity: 'Line Opacity',
+        labelBg: 'Paper Background (Print / iPad)',
+        bgWhite: 'White',
+        bgCream: 'Cream',
+        bgSage: 'Sage',
+        bgDark: 'Dark',
+        labelLineColor: 'Line / Dot Color',
+        labelPages: 'PDF Pages',
+        unitPage: 'pg',
+        btnExportPdf: 'Download Vector PDF',
+        btnExportPng: 'Export Preview (PNG)',
+        modalDesc: 'If you find this free watermark-free tool useful, feel free to support the creator!'
+      }
+    };
+
+    const state = {
+      lang: 'zh',
+      template: 'dot',
+      size: 'a4',
+      orientation: 'portrait',
+      spacing: 5,
+      margin: 12,
+      opacity: 0.45,
+      bgColor: '#ffffff',
+      lineColor: '#78716c',
+      pages: 1
+    };
+
+    const canvas = document.getElementById('preview-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function blendColor(fgHex, bgHex, alpha) {
+      const fg = hexToRgb(fgHex);
+      const bg = hexToRgb(bgHex);
+      const r = Math.round(fg.r * alpha + bg.r * (1 - alpha));
+      const g = Math.round(fg.g * alpha + bg.g * (1 - alpha));
+      const b = Math.round(fg.b * alpha + bg.b * (1 - alpha));
+      return { r, g, b, css: `rgb(${r}, ${g}, ${b})` };
+    }
+
+    function getDims() {
+      const base = PAPER_SIZES[state.size];
+      return state.orientation === 'portrait'
+        ? { w: base.w, h: base.h, label: base.label }
+        : { w: base.h, h: base.w, label: base.label };
+    }
+
+    // Unified drawing engine for Canvas (scale > 1) and jsPDF (isPdf = true)
+    function drawPage(target, isPdf) {
+      const { w, h } = getDims();
+      const m = state.margin;
+      const sp = state.spacing;
+      const blended = blendColor(state.lineColor, state.bgColor, state.opacity);
+      const strongBlended = blendColor(state.lineColor, state.bgColor, Math.min(1, state.opacity + 0.25));
+      const scale = isPdf ? 1 : 4.5; // High-DPI preview
+
+      const setStroke = (col, lwMm) => {
+        if (isPdf) {
+          target.setDrawColor(col.r, col.g, col.b);
+          target.setLineWidth(lwMm);
+        } else {
+          target.strokeStyle = col.css;
+          target.lineWidth = Math.max(0.6, lwMm * scale);
         }
       };
 
-      // ==========================================
-      // 2. Paper Sizes (in millimeters)
-      // ==========================================
-      const PAPER_SIZES = {
-        a4: { name: 'A4', w: 210, h: 297 },
-        a5: { name: 'A5', w: 148, h: 210 },
-        b5: { name: 'B5', w: 176, h: 250 },
-        letter: { name: 'US Letter', w: 215.9, h: 279.4 }
+      const setFill = (col) => {
+        if (isPdf) target.setFillColor(col.r, col.g, col.b);
+        else target.fillStyle = col.css;
       };
 
-      const TEMPLATE_LIST = [
-        { id: 'dot', defaultSpacing: 5, icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>' },
-        { id: 'grid', defaultSpacing: 5, icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>' },
-        { id: 'lined', defaultSpacing: 8, icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>' },
-        { id: 'cornell', defaultSpacing: 8, icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 7h18M3 17h18M9 7v10"/></svg>' },
-        { id: 'weekly', defaultSpacing: 7, icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11M3 14.5h18"/></svg>' }
-      ];
-
-      // ==========================================
-      // 3. Application State
-      // ==========================================
-      const state = {
-        lang: 'zh',
-        template: 'dot',
-        paperSize: 'a4',
-        orientation: 'portrait',
-        spacing: 5.0,
-        margin: 12,
-        lineColor: '#94a3b8',
-        opacity: 0.75,
-        strokeWeight: 0.30,
-        bgColor: '#fdfbf7',
-        includeBgInPdf: true,
-        pageCount: 1
+      const line = (x1, y1, x2, y2) => {
+        if (isPdf) {
+          target.line(x1, y1, x2, y2);
+        } else {
+          target.beginPath();
+          target.moveTo(x1 * scale, y1 * scale);
+          target.lineTo(x2 * scale, y2 * scale);
+          target.stroke();
+        }
       };
 
-      // ==========================================
-      // 4. Color Blending Utilities
-      // ==========================================
-      function hexToRgb(hex) {
-        const clean = hex.replace('#', '');
-        const num = parseInt(clean, 16);
-        return {
-          r: (num >> 16) & 255,
-          g: (num >> 8) & 255,
-          b: num & 255
-        };
-      }
-
-      // Blend foreground lineColor over background color using opacity
-      // Ensures 100% consistent color rendering across HTML5 Canvas and all PDF viewers
-      function getBlendedRgb(fgHex, bgHex, alpha) {
-        const fg = hexToRgb(fgHex);
-        const bg = hexToRgb(bgHex);
-        return {
-          r: Math.round(fg.r * alpha + bg.r * (1 - alpha)),
-          g: Math.round(fg.g * alpha + bg.g * (1 - alpha)),
-          b: Math.round(fg.b * alpha + bg.b * (1 - alpha))
-        };
-      }
-
-      function rgbToCss(rgb) {
-        return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
-      }
-
-      function getPaperDimensions() {
-        const base = PAPER_SIZES[state.paperSize];
-        return state.orientation === 'portrait'
-          ? { w: base.w, h: base.h }
-          : { w: base.h, h: base.w };
-      }
-
-      // ==========================================
-      // 5. Unified Vector Drawing Engine
-      // Supports both HTML5 Canvas (preview/PNG) and jsPDF (true vector PDF)
-      // ==========================================
-      function renderPage(driver, dims, effectiveBgHex) {
-        const { w, h } = dims;
-        const m = state.margin;
-        const sp = state.spacing;
-        const contentW = w - m * 2;
-        const contentH = h - m * 2;
-
-        // Primary blended color for lines/dots
-        const primaryRgb = getBlendedRgb(state.lineColor, effectiveBgHex, state.opacity);
-        // Stronger accent color for structural dividers & labels
-        const accentRgb = getBlendedRgb(state.lineColor, effectiveBgHex, Math.min(1, state.opacity + 0.22));
-        // Subtle color for inner guide lines in planner
-        const subtleRgb = getBlendedRgb(state.lineColor, effectiveBgHex, Math.max(0.15, state.opacity * 0.55));
-
-        // 1. Fill paper background
-        if (effectiveBgHex) {
-          driver.fillBackground(effectiveBgHex, w, h);
+      const rect = (x, y, rw, rh, lwMm = 0.3) => {
+        setStroke(strongBlended, lwMm);
+        if (isPdf) {
+          target.rect(x, y, rw, rh);
+        } else {
+          target.strokeRect(x * scale, y * scale, rw * scale, rh * scale);
         }
+      };
 
-        // 2. Render chosen template
-        if (state.template === 'dot') {
-          const cols = Math.floor(contentW / sp);
-          const rows = Math.floor(contentH / sp);
-          const startX = (w - cols * sp) / 2;
-          const startY = (h - rows * sp) / 2;
-          const radius = Math.max(0.18, state.strokeWeight * 0.95);
-
-          driver.setFillColor(primaryRgb);
-          for (let r = 0; r <= rows; r++) {
-            const y = startY + r * sp;
-            for (let c = 0; c <= cols; c++) {
-              const x = startX + c * sp;
-              driver.circle(x, y, radius);
-            }
-          }
+      const text = (str, x, y, sizePt) => {
+        if (isPdf) {
+          target.setTextColor(strongBlended.r, strongBlended.g, strongBlended.b);
+          target.setFont('helvetica', 'bold');
+          target.setFontSize(sizePt);
+          target.text(str, x, y);
+        } else {
+          target.fillStyle = strongBlended.css;
+          target.font = `600 ${(sizePt * 0.3527) * scale}px sans-serif`;
+          target.fillText(str, x * scale, y * scale);
         }
+      };
 
-        else if (state.template === 'grid') {
-          const cols = Math.floor(contentW / sp);
-          const rows = Math.floor(contentH / sp);
-          const gridW = cols * sp;
-          const gridH = rows * sp;
-          const startX = (w - gridW) / 2;
-          const startY = (h - gridH) / 2;
+      // Background
+      const bgRgb = hexToRgb(state.bgColor);
+      if (isPdf) {
+        target.setFillColor(bgRgb.r, bgRgb.g, bgRgb.b);
+        target.rect(0, 0, w, h, 'F');
+      } else {
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        target.fillStyle = state.bgColor;
+        target.fillRect(0, 0, canvas.width, canvas.height);
+      }
 
-          driver.setStrokeColor(primaryRgb);
-          driver.setLineWidth(state.strokeWeight);
+      const innerW = w - m * 2;
+      const innerH = h - m * 2;
 
+      if (state.template === 'dot') {
+        setFill(blended);
+        const cols = Math.floor(innerW / sp);
+        const rows = Math.floor(innerH / sp);
+        const startX = m + (innerW - cols * sp) / 2;
+        const startY = m + (innerH - rows * sp) / 2;
+        const rMm = 0.38;
+        for (let r = 0; r <= rows; r++) {
           for (let c = 0; c <= cols; c++) {
             const x = startX + c * sp;
-            driver.line(x, startY, x, startY + gridH);
-          }
-          for (let r = 0; r <= rows; r++) {
             const y = startY + r * sp;
-            driver.line(startX, y, startX + gridW, y);
-          }
-        }
-
-        else if (state.template === 'lined') {
-          const headerSpace = Math.min(14, Math.max(8, sp * 1.4));
-          const topY = m + headerSpace;
-          const bottomY = h - m;
-
-          // Subtle top header rule
-          driver.setStrokeColor(accentRgb);
-          driver.setLineWidth(state.strokeWeight * 1.4);
-          driver.line(m, topY, w - m, topY);
-
-          // Main horizontal lines
-          driver.setStrokeColor(primaryRgb);
-          driver.setLineWidth(state.strokeWeight);
-          for (let y = topY + sp; y <= bottomY + 0.01; y += sp) {
-            driver.line(m, y, w - m, y);
-          }
-        }
-
-        else if (state.template === 'cornell') {
-          const headerH = Math.min(28, Math.max(18, contentH * 0.1));
-          const summaryH = Math.max(28, contentH * 0.18);
-          const cueW = contentW * 0.30;
-
-          const topY = m;
-          const headerBottomY = m + headerH;
-          const summaryTopY = h - m - summaryH;
-          const bottomY = h - m;
-          const splitX = m + cueW;
-
-          // Notes area horizontal lines
-          driver.setStrokeColor(subtleRgb);
-          driver.setLineWidth(state.strokeWeight * 0.9);
-          for (let y = headerBottomY + sp; y < summaryTopY - 2; y += sp) {
-            driver.line(splitX + 3, y, w - m, y);
-          }
-
-          // Summary area subtle lines
-          for (let y = summaryTopY + 8 + sp; y < bottomY - 1; y += sp) {
-            driver.line(m, y, w - m, y);
-          }
-
-          // Main structural borders
-          driver.setStrokeColor(accentRgb);
-          driver.setLineWidth(Math.max(0.35, state.strokeWeight * 1.4));
-          driver.line(m, headerBottomY, w - m, headerBottomY);
-          driver.line(m, summaryTopY, w - m, summaryTopY);
-          driver.line(splitX, headerBottomY, splitX, summaryTopY);
-
-          // Minimalist universal typography (100% safe for jsPDF built-in fonts)
-          driver.setTextColor(accentRgb);
-          driver.text('TOPIC / TITLE', m, topY + 5, 7.5, 'bold');
-          driver.text('DATE', w - m - 34, topY + 5, 7.5, 'bold');
-          driver.setStrokeColor(subtleRgb);
-          driver.setLineWidth(state.strokeWeight * 0.8);
-          driver.line(w - m - 24, topY + 5.5, w - m, topY + 5.5);
-
-          driver.text('CUES / KEYWORDS', m, headerBottomY + 5, 7, 'bold');
-          driver.text('NOTES', splitX + 3, headerBottomY + 5, 7, 'bold');
-          driver.text('SUMMARY', m, summaryTopY + 5.5, 7, 'bold');
-        }
-
-        else if (state.template === 'weekly') {
-          const headerH = 14;
-          const gap = 3.5;
-          const isLandscape = w > h;
-          const cols = isLandscape ? 4 : 2;
-          const rows = isLandscape ? 2 : 4;
-
-          // Header
-          driver.setTextColor(accentRgb);
-          driver.text('WEEKLY PLANNER', m, m + 6, 10, 'bold');
-          driver.text('WEEK OF', w - m - 42, m + 6, 7.5, 'bold');
-          driver.setStrokeColor(accentRgb);
-          driver.setLineWidth(state.strokeWeight);
-          driver.line(w - m - 26, m + 6.5, w - m, m + 6.5);
-
-          const gridTopY = m + headerH;
-          const availH = h - m - gridTopY;
-          const cellW = (contentW - gap * (cols - 1)) / cols;
-          const cellH = (availH - gap * (rows - 1)) / rows;
-
-          const labels = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY', 'WEEKLY GOALS'];
-
-          let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const x = m + c * (cellW + gap);
-              const y = gridTopY + r * (cellH + gap);
-              const label = labels[idx++] || 'NOTES';
-
-              // Card rounded border
-              driver.setStrokeColor(accentRgb);
-              driver.setLineWidth(Math.max(0.3, state.strokeWeight * 1.1));
-              driver.roundedRect(x, y, cellW, cellH, 2);
-
-              // Card header divider
-              const cardHeaderH = 7.5;
-              driver.line(x, y + cardHeaderH, x + cellW, y + cardHeaderH);
-
-              // Card title
-              driver.setTextColor(accentRgb);
-              driver.text(label, x + 2.8, y + 5.1, 7, 'bold');
-
-              // Subtle inner writing lines
-              driver.setStrokeColor(subtleRgb);
-              driver.setLineWidth(state.strokeWeight * 0.75);
-              for (let ly = y + cardHeaderH + sp; ly < y + cellH - 2; ly += sp) {
-                driver.line(x + 2.5, ly, x + cellW - 2.5, ly);
-              }
+            if (isPdf) {
+              target.circle(x, y, rMm, 'F');
+            } else {
+              target.beginPath();
+              target.arc(x * scale, y * scale, Math.max(1.1, rMm * scale), 0, Math.PI * 2);
+              target.fill();
             }
           }
         }
-      }
-
-      // ==========================================
-      // 6. Canvas Driver (Live Preview & PNG Export)
-      // ==========================================
-      function createCanvasDriver(ctx, scale) {
-        return {
-          fillBackground(hex, w, h) {
-            ctx.fillStyle = hex;
-            ctx.fillRect(0, 0, w * scale, h * scale);
-          },
-          setFillColor(rgb) {
-            ctx.fillStyle = rgbToCss(rgb);
-          },
-          setStrokeColor(rgb) {
-            ctx.strokeStyle = rgbToCss(rgb);
-          },
-          setTextColor(rgb) {
-            ctx.fillStyle = rgbToCss(rgb);
-          },
-          setLineWidth(mm) {
-            ctx.lineWidth = Math.max(0.5, mm * scale);
-          },
-          line(x1, y1, x2, y2) {
-            ctx.beginPath();
-            ctx.moveTo(x1 * scale, y1 * scale);
-            ctx.lineTo(x2 * scale, y2 * scale);
-            ctx.stroke();
-          },
-          circle(x, y, r) {
-            ctx.beginPath();
-            ctx.arc(x * scale, y * scale, Math.max(0.5, r * scale), 0, Math.PI * 2);
-            ctx.fill();
-          },
-          roundedRect(x, y, w, h, r) {
-            const rx = x * scale, ry = y * scale, rw = w * scale, rh = h * scale, rr = r * scale;
-            ctx.beginPath();
-            ctx.moveTo(rx + rr, ry);
-            ctx.lineTo(rx + rw - rr, ry);
-            ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rr);
-            ctx.lineTo(rx + rw, ry + rh - rr);
-            ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rr, ry + rh);
-            ctx.lineTo(rx + rr, ry + rh);
-            ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rr);
-            ctx.lineTo(rx, ry + rr);
-            ctx.quadraticCurveTo(rx, ry, rx + rr, ry);
-            ctx.closePath();
-            ctx.stroke();
-          },
-          text(str, x, y, ptSize, weight) {
-            // 1 pt = 0.352778 mm
-            const pxSize = ptSize * 0.352778 * scale;
-            ctx.font = `${weight === 'bold' ? '600' : '400'} ${pxSize}px Inter, system-ui, sans-serif`;
-            ctx.fillText(str, x * scale, y * scale);
-          }
-        };
-      }
-
-      // ==========================================
-      // 7. jsPDF Vector Driver (True 1:1 mm PDF)
-      // ==========================================
-      function createPdfDriver(doc) {
-        return {
-          fillBackground(hex, w, h) {
-            const rgb = hexToRgb(hex);
-            doc.setFillColor(rgb.r, rgb.g, rgb.b);
-            doc.rect(0, 0, w, h, 'F');
-          },
-          setFillColor(rgb) {
-            doc.setFillColor(rgb.r, rgb.g, rgb.b);
-          },
-          setStrokeColor(rgb) {
-            doc.setDrawColor(rgb.r, rgb.g, rgb.b);
-          },
-          setTextColor(rgb) {
-            doc.setTextColor(rgb.r, rgb.g, rgb.b);
-          },
-          setLineWidth(mm) {
-            doc.setLineWidth(mm);
-          },
-          line(x1, y1, x2, y2) {
-            doc.line(x1, y1, x2, y2);
-          },
-          circle(x, y, r) {
-            doc.circle(x, y, r, 'F');
-          },
-          roundedRect(x, y, w, h, r) {
-            doc.roundedRect(x, y, w, h, r, r, 'S');
-          },
-          text(str, x, y, ptSize, weight) {
-            doc.setFont('helvetica', weight === 'bold' ? 'bold' : 'normal');
-            doc.setFontSize(ptSize);
-            doc.text(str, x, y);
-          }
-        };
-      }
-
-      // ==========================================
-      // 8. Live Preview Rendering (Responsive HiDPI)
-      // ==========================================
-      const canvas = document.getElementById('preview-canvas');
-      const wrapper = document.getElementById('canvas-wrapper');
-      const metaEl = document.getElementById('preview-meta');
-
-      function drawPreview() {
-        const dims = getPaperDimensions();
-        const aspect = dims.w / dims.h;
-
-        // Calculate available container space
-        const maxW = Math.max(260, wrapper.clientWidth - 16);
-        const maxH = Math.max(320, Math.min(window.innerHeight * 0.72, 760));
-
-        let displayW = maxW;
-        let displayH = displayW / aspect;
-        if (displayH > maxH) {
-          displayH = maxH;
-          displayW = displayH * aspect;
+      } else if (state.template === 'grid') {
+        setStroke(blended, 0.2);
+        const cols = Math.floor(innerW / sp);
+        const rows = Math.floor(innerH / sp);
+        const startX = m + (innerW - cols * sp) / 2;
+        const startY = m + (innerH - rows * sp) / 2;
+        const endX = startX + cols * sp;
+        const endY = startY + rows * sp;
+        for (let c = 0; c <= cols; c++) line(startX + c * sp, startY, startX + c * sp, endY);
+        for (let r = 0; r <= rows; r++) line(startX, startY + r * sp, endX, startY + r * sp);
+      } else if (state.template === 'lined') {
+        setStroke(blended, 0.22);
+        for (let y = m + sp; y <= h - m; y += sp) {
+          line(m, y, w - m, y);
         }
+      } else if (state.template === 'cornell') {
+        const headerH = 22;
+        const summaryH = Math.max(32, innerH * 0.18);
+        const cueW = innerW * 0.28;
+        const topY = m + headerH;
+        const bottomY = h - m - summaryH;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        canvas.style.width = `${Math.round(displayW)}px`;
-        canvas.style.height = `${Math.round(displayH)}px`;
-        canvas.width = Math.round(displayW * dpr);
-        canvas.height = Math.round(displayH * dpr);
+        // Outer frame & dividers
+        rect(m, m, innerW, innerH, 0.35);
+        setStroke(strongBlended, 0.35);
+        line(m, topY, w - m, topY);
+        line(m, bottomY, w - m, bottomY);
+        line(m + cueW, topY, m + cueW, bottomY);
 
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Labels
+        text('TOPIC / TITLE:', m + 4, m + 9, 8);
+        text('DATE:', w - m - 38, m + 9, 8);
+        text('CUES / QUESTIONS', m + 3, topY + 6, 7);
+        text('NOTES', m + cueW + 4, topY + 6, 7);
+        text('SUMMARY', m + 3, bottomY + 6, 7);
 
-        const scale = displayW / dims.w; // px per mm
-        const driver = createCanvasDriver(ctx, scale);
-        renderPage(driver, dims, state.bgColor);
-
-        // Update meta pill
-        const sizeLabel = PAPER_SIZES[state.paperSize].name;
-        const unitText = I18N[state.lang].pagesUnit;
-        metaEl.textContent = `${sizeLabel} · ${dims.w} × ${dims.h} mm · ${state.pageCount} ${unitText}`;
-      }
-
-      // ==========================================
-      // 9. Export Handlers (PDF & PNG)
-      // ==========================================
-      function exportPdf() {
-        try {
-          if (!window.jspdf || !window.jspdf.jsPDF) {
-            throw new Error('jsPDF library not loaded');
-          }
-          const { jsPDF } = window.jspdf;
-          const dims = getPaperDimensions();
-          const doc = new jsPDF({
-            orientation: state.orientation,
-            unit: 'mm',
-            format: [dims.w, dims.h],
-            compress: true
-          });
-
-          const driver = createPdfDriver(doc);
-          const effectiveBg = state.includeBgInPdf ? state.bgColor : '#ffffff';
-
-          for (let i = 0; i < state.pageCount; i++) {
-            if (i > 0) doc.addPage([dims.w, dims.h], state.orientation);
-            // Only fill rectangle if user wants background color and it's not pure white
-            const drawBg = state.includeBgInPdf && state.bgColor.toLowerCase() !== '#ffffff';
-            if (drawBg) {
-              driver.fillBackground(state.bgColor, dims.w, dims.h);
-            }
-            // Render vector elements (pass null to fillBackground inside renderPage since we handled it)
-            const pageDriver = { ...driver, fillBackground: () => {} };
-            renderPage(pageDriver, dims, effectiveBg);
-          }
-
-          const filename = `PaperGrid_${state.template}_${state.paperSize}_${state.orientation}_${state.pageCount}p.pdf`;
-          doc.save(filename);
-          showToast(I18N[state.lang].toastPdfSuccess);
-        } catch (err) {
-          console.error(err);
-          showToast(I18N[state.lang].toastError);
+        // Lines in Notes area
+        setStroke(blended, 0.2);
+        for (let y = topY + 10; y < bottomY - 2; y += sp) {
+          line(m + cueW + 2, y, w - m - 2, y);
         }
-      }
-
-      function exportPng() {
-        try {
-          const dims = getPaperDimensions();
-          const longEdgePx = 1800;
-          const scale = longEdgePx / Math.max(dims.w, dims.h);
-          const offscreen = document.createElement('canvas');
-          offscreen.width = Math.round(dims.w * scale);
-          offscreen.height = Math.round(dims.h * scale);
-
-          const ctx = offscreen.getContext('2d');
-          const driver = createCanvasDriver(ctx, scale);
-          renderPage(driver, dims, state.bgColor);
-
-          const link = document.createElement('a');
-          link.download = `PaperGrid_${state.template}_${state.paperSize}_preview.png`;
-          link.href = offscreen.toDataURL('image/png');
-          link.click();
-          showToast(I18N[state.lang].toastPngSuccess);
-        } catch (err) {
-          console.error(err);
-          showToast(I18N[state.lang].toastError);
+        // Lines in Summary area
+        for (let y = bottomY + 10; y < h - m - 2; y += sp) {
+          line(m + 2, y, w - m - 2, y);
         }
-      }
+      } else if (state.template === 'weekly') {
+        const headerH = 14;
+        text('WEEKLY PLANNER', m, m + 6, 11);
+        text('WEEK OF: _______________', w - m - 48, m + 6, 8);
 
-      // ==========================================
-      // 10. UI Binding & Synchronization
-      // ==========================================
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-msg').textContent = msg;
-        toast.classList.remove('translate-y-20', 'opacity-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('translate-y-20', 'opacity-0');
-        }, 2800);
-      }
+        const gridTop = m + headerH;
+        const gridH = innerH - headerH;
+        const cols = 2;
+        const rows = 4;
+        const gap = 4;
+        const boxW = (innerW - gap * (cols - 1)) / cols;
+        const boxH = (gridH - gap * (rows - 1)) / rows;
+        const days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY', 'WEEKLY GOALS'];
 
-      function renderTemplateButtons() {
-        const grid = document.getElementById('template-grid');
-        grid.innerHTML = '';
-        TEMPLATE_LIST.forEach((tpl) => {
-          const active = state.template === tpl.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-medium transition-all text-left ${
-            active
-              ? 'bg-stone-900 text-white border-stone-900 shadow-sm'
-              : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
-          }`;
-          btn.innerHTML = `<span class="shrink-0 opacity-90">${tpl.icon}</span><span class="truncate">${I18N[state.lang].templates[tpl.id]}</span>`;
-          btn.addEventListener('click', () => {
-            state.template = tpl.id;
-            state.spacing = tpl.defaultSpacing;
-            document.getElementById('spacing-slider').value = state.spacing;
-            document.getElementById('spacing-val').textContent = `${state.spacing.toFixed(1)} mm`;
-            renderTemplateButtons();
-            drawPreview();
-          });
-          grid.appendChild(btn);
+        days.forEach((day, idx) => {
+          const c = idx % cols;
+          const r = Math.floor(idx / cols);
+          const bx = m + c * (boxW + gap);
+          const by = gridTop + r * (boxH + gap);
+
+          rect(bx, by, boxW, boxH, 0.3);
+          setStroke(strongBlended, 0.25);
+          line(bx, by + 7, bx + boxW, by + 7);
+          text(day, bx + 3, by + 5, 7.5);
+
+          setStroke(blended, 0.18);
+          for (let ly = by + 7 + sp; ly < by + boxH - 2; ly += sp) {
+            line(bx + 2.5, ly, bx + boxW - 2.5, ly);
+          }
         });
       }
+    }
 
-      function applyLanguage() {
-        const dict = I18N[state.lang];
-        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (dict[key]) el.textContent = dict[key];
-        });
+    function render() {
+      drawPage(ctx, false);
+      const { w, h, label } = getDims();
+      const pageUnit = state.lang === 'zh' ? '页' : (state.pages > 1 ? 'pages' : 'page');
+      document.getElementById('preview-meta').textContent = `${label} · ${Math.round(w)} × ${Math.round(h)} mm · ${state.pages} ${pageUnit}`;
+    }
 
-        // Update language toggle button styles
-        const btnZh = document.getElementById('lang-zh');
-        const btnEn = document.getElementById('lang-en');
-        if (state.lang === 'zh') {
-          btnZh.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition-all';
-          btnEn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-500 hover:text-stone-800 transition-all';
+    function updateActiveButtons() {
+      document.querySelectorAll('.tpl-btn').forEach(btn => {
+        const active = btn.dataset.template === state.template;
+        btn.className = `tpl-btn ${btn.dataset.template === 'weekly' ? 'col-span-2' : ''} px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition flex items-center gap-2 ` +
+          (active ? 'border-stone-900 bg-stone-900 text-white shadow-sm' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50');
+      });
+
+      document.querySelectorAll('.bg-btn').forEach(btn => {
+        const active = btn.dataset.bg === state.bgColor;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-stone-900', active);
+        btn.classList.toggle('ring-offset-1', active);
+      });
+
+      const pBtn = document.getElementById('orient-portrait');
+      const lBtn = document.getElementById('orient-landscape');
+      if (state.orientation === 'portrait') {
+        pBtn.className = 'py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-stone-900';
+        lBtn.className = 'py-1.5 rounded-lg text-xs font-medium transition text-stone-500';
+      } else {
+        lBtn.className = 'py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-stone-900';
+        pBtn.className = 'py-1.5 rounded-lg text-xs font-medium transition text-stone-500';
+      }
+    }
+
+    function applyI18n() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      render();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.tpl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.template = btn.dataset.template;
+        if (state.template === 'lined' || state.template === 'cornell' || state.template === 'weekly') {
+          state.spacing = 7;
+          document.getElementById('spacing-range').value = 7;
+          document.getElementById('spacing-val').textContent = '7.0 mm';
         } else {
-          btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-stone-900 shadow-sm transition-all';
-          btnZh.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-500 hover:text-stone-800 transition-all';
+          state.spacing = 5;
+          document.getElementById('spacing-range').value = 5;
+          document.getElementById('spacing-val').textContent = '5.0 mm';
         }
-
-        renderTemplateButtons();
-        drawPreview();
-      }
-
-      function updateOrientButtons() {
-        document.querySelectorAll('.orient-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-orient') === state.orientation;
-          btn.className = `orient-btn py-1.5 text-xs font-medium rounded-lg transition-all ${
-            active ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-500 hover:text-stone-800'
-          }`;
-        });
-      }
-
-      function updateBgButtons() {
-        document.querySelectorAll('.bg-preset').forEach((btn) => {
-          const active = btn.getAttribute('data-bg-color').toLowerCase() === state.bgColor.toLowerCase();
-          btn.className = `bg-preset flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
-            active
-              ? 'border-stone-900 bg-stone-900/5 text-stone-900 ring-1 ring-stone-900'
-              : 'border-stone-200 bg-white text-stone-600 hover:bg-stone-50'
-          }`;
-        });
-      }
-
-      function updateLinePresetButtons() {
-        document.querySelectorAll('.line-preset').forEach((btn) => {
-          const active = btn.getAttribute('data-line-color').toLowerCase() === state.lineColor.toLowerCase();
-          btn.classList.toggle('ring-2', active);
-          btn.classList.toggle('ring-stone-900', active);
-          btn.classList.toggle('scale-110', active);
-        });
-        document.getElementById('line-color-hex').textContent = state.lineColor.toUpperCase();
-        document.getElementById('custom-line-color').value = state.lineColor;
-      }
-
-      // Event Listeners
-      document.getElementById('lang-zh').addEventListener('click', () => { state.lang = 'zh'; applyLanguage(); });
-      document.getElementById('lang-en').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
-
-      document.getElementById('paper-size').addEventListener('change', (e) => {
-        state.paperSize = e.target.value;
-        drawPreview();
+        updateActiveButtons();
+        render();
       });
+    });
 
-      document.querySelectorAll('.orient-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.orientation = btn.getAttribute('data-orient');
-          updateOrientButtons();
-          drawPreview();
-        });
-      });
+    document.getElementById('paper-size').addEventListener('change', (e) => {
+      state.size = e.target.value;
+      render();
+    });
 
-      document.getElementById('spacing-slider').addEventListener('input', (e) => {
-        state.spacing = parseFloat(e.target.value);
-        document.getElementById('spacing-val').textContent = `${state.spacing.toFixed(1)} mm`;
-        drawPreview();
-      });
+    document.getElementById('orient-portrait').addEventListener('click', () => {
+      state.orientation = 'portrait';
+      updateActiveButtons();
+      render();
+    });
 
-      document.getElementById('margin-slider').addEventListener('input', (e) => {
-        state.margin = parseInt(e.target.value, 10);
-        document.getElementById('margin-val').textContent = `${state.margin} mm`;
-        drawPreview();
-      });
+    document.getElementById('orient-landscape').addEventListener('click', () => {
+      state.orientation = 'landscape';
+      updateActiveButtons();
+      render();
+    });
 
-      document.querySelectorAll('.line-preset').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.lineColor = btn.getAttribute('data-line-color');
-          updateLinePresetButtons();
-          drawPreview();
-        });
-      });
+    document.getElementById('spacing-range').addEventListener('input', (e) => {
+      state.spacing = parseFloat(e.target.value);
+      document.getElementById('spacing-val').textContent = `${state.spacing.toFixed(1)} mm`;
+      render();
+    });
 
-      document.getElementById('custom-line-color').addEventListener('input', (e) => {
-        state.lineColor = e.target.value;
-        updateLinePresetButtons();
-        drawPreview();
-      });
+    document.getElementById('margin-range').addEventListener('input', (e) => {
+      state.margin = parseInt(e.target.value, 10);
+      document.getElementById('margin-val').textContent = `${state.margin} mm`;
+      render();
+    });
 
-      document.getElementById('opacity-slider').addEventListener('input', (e) => {
-        state.opacity = parseFloat(e.target.value);
-        document.getElementById('opacity-val').textContent = `${Math.round(state.opacity * 100)}%`;
-        drawPreview();
-      });
+    document.getElementById('opacity-range').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.opacity = val / 100;
+      document.getElementById('opacity-val').textContent = `${val}%`;
+      render();
+    });
 
-      document.getElementById('weight-slider').addEventListener('input', (e) => {
-        state.strokeWeight = parseFloat(e.target.value);
-        document.getElementById('weight-val').textContent = state.strokeWeight.toFixed(2);
-        drawPreview();
-      });
-
-      document.querySelectorAll('.bg-preset').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.bgColor = btn.getAttribute('data-bg-color');
-          updateBgButtons();
-          drawPreview();
-        });
-      });
-
-      document.getElementById('include-bg-pdf').addEventListener('change', (e) => {
-        state.includeBgInPdf = e.target.checked;
-      });
-
-      document.getElementById('page-count-slider').addEventListener('input', (e) => {
-        state.pageCount = parseInt(e.target.value, 10);
-        document.getElementById('page-count-val').textContent = state.pageCount;
-        drawPreview();
-      });
-
-      document.getElementById('download-pdf-btn').addEventListener('click', exportPdf);
-      document.getElementById('download-png-btn').addEventListener('click', exportPng);
-
-      // Support Modal Controls
-      const supportModal = document.getElementById('support-modal');
-      document.getElementById('open-support-btn').addEventListener('click', () => {
-        supportModal.classList.remove('hidden');
-        supportModal.classList.add('flex');
-      });
-      document.getElementById('close-support-btn').addEventListener('click', () => {
-        supportModal.classList.add('hidden');
-        supportModal.classList.remove('flex');
-      });
-      supportModal.addEventListener('click', (e) => {
-        if (e.target === supportModal) {
-          supportModal.classList.add('hidden');
-          supportModal.classList.remove('flex');
+    document.querySelectorAll('.bg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bgColor = btn.dataset.bg;
+        if (state.bgColor === '#1c1917' && state.lineColor === '#78716c') {
+          state.lineColor = '#a8a29e';
+          document.getElementById('line-color').value = '#a8a29e';
+          document.getElementById('line-color-hex').textContent = '#A8A29E';
         }
+        updateActiveButtons();
+        render();
+      });
+    });
+
+    document.getElementById('line-color').addEventListener('input', (e) => {
+      state.lineColor = e.target.value;
+      document.getElementById('line-color-hex').textContent = e.target.value.toUpperCase();
+      render();
+    });
+
+    document.getElementById('page-count').addEventListener('input', (e) => {
+      let v = parseInt(e.target.value, 10) || 1;
+      v = Math.max(1, Math.min(20, v));
+      state.pages = v;
+      render();
+    });
+
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      applyI18n();
+    });
+
+    // Export Vector PDF
+    document.getElementById('export-pdf-btn').addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const { w, h } = getDims();
+      const doc = new jsPDF({
+        orientation: state.orientation,
+        unit: 'mm',
+        format: [w, h]
       });
 
-      // Responsive Resize
-      let resizeTimer = null;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(drawPreview, 60);
-      });
+      for (let i = 0; i < state.pages; i++) {
+        if (i > 0) doc.addPage([w, h], state.orientation);
+        drawPage(doc, true);
+      }
 
-      // Initial Boot
-      document.getElementById('year').textContent = new Date().getFullYear();
-      updateOrientButtons();
-      updateBgButtons();
-      updateLinePresetButtons();
-      applyLanguage();
-    })();
+      doc.save(`PaperGrid-${state.template}-${state.size}-${state.pages}p.pdf`);
+    });
+
+    // Export PNG
+    document.getElementById('export-png-btn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `PaperGrid-${state.template}-${state.size}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+    });
+
+    // Support Modal
+    const modal = document.getElementById('support-modal');
+    document.getElementById('open-support-btn').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    document.getElementById('close-support-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Init
+    updateActiveButtons();
+    applyI18n();
   </script>
+
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ffe773387f84b6e973518484f07d54c"}'></script>
   <!-- End Cloudflare Web Analytics -->
